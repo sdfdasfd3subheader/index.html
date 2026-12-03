@@ -1,489 +1,239 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Unlimited Wordle</title>
-    <style>
-        :root {
-            --bg-color: #121213;
-            --text-color: #ffffff;
-            --border-color: #3a3a3c;
-            --empty-color: #121213;
-            --correct-color: #538d4e;
-            --present-color: #b59f3b;
-            --absent-color: #3a3a3c;
-            --key-bg: #818384;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Clear Sans', 'Helvetica Neue', Arial, sans-serif;
-        }
-
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: space-between;
-            min-height: 100vh;
-            padding: 10px;
-        }
-
-        header {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 100%;
-            max-width: 500px;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 10px;
-            margin-bottom: 10px;
-        }
-
-        h1 {
-            font-size: 2rem;
-            font-weight: 700;
-            letter-spacing: 0.1rem;
-        }
-
-        #message-container {
-            height: 30px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin-bottom: 10px;
-        }
-
-        .message {
-            background-color: #ffffff;
-            color: #000000;
-            padding: 8px 16px;
-            border-radius: 4px;
-            font-weight: bold;
-            font-size: 0.9rem;
-            animation: fadeIn 0.3s;
-        }
-
-        #game-board {
-            display: grid;
-            grid-template-rows: repeat(6, 1fr);
-            grid-gap: 5px;
-            margin-bottom: 20px;
-        }
-
-        .row {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            grid-gap: 5px;
-        }
-
-        .row.shake {
-            animation: shake 0.5s;
-        }
-
-        .tile {
-            width: 52px;
-            height: 52px;
-            border: 2px solid var(--border-color);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 2rem;
-            font-weight: bold;
-            text-transform: uppercase;
-            user-select: none;
-        }
-
-        .tile[data-state="active"] {
-            border-color: #565758;
-            animation: pop 0.1s;
-        }
-
-        .tile[data-state="correct"] {
-            background-color: var(--correct-color);
-            border-color: var(--correct-color);
-        }
-
-        .tile[data-state="present"] {
-            background-color: var(--present-color);
-            border-color: var(--present-color);
-        }
-
-        .tile[data-state="absent"] {
-            background-color: var(--absent-color);
-            border-color: var(--absent-color);
-        }
-
-        @keyframes pop {
-            0% { transform: scale(0.8); }
-            50% { transform: scale(1.1); }
-            100% { transform: scale(1); }
-        }
-
-        @keyframes shake {
-            10%, 90% { transform: translate3d(-1px, 0, 0); }
-            20%, 80% { transform: translate3d(2px, 0, 0); }
-            30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
-            40%, 60% { transform: translate3d(4px, 0, 0); }
-        }
-
-        .flip {
-            animation: flip 0.5s forwards;
-        }
-
-        @keyframes flip {
-            0% { transform: rotateX(0); }
-            50% { transform: rotateX(90deg); }
-            100% { transform: rotateX(0); }
-        }
-
-        #keyboard {
-            width: 100%;
-            max-width: 500px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .keyboard-row {
-            display: flex;
-            justify-content: center;
-            width: 100%;
-            gap: 6px;
-        }
-
-        .key {
-            background-color: var(--key-bg);
-            color: #ffffff;
-            border: 0;
-            border-radius: 4px;
-            height: 58px;
-            flex: 1;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-weight: bold;
-            font-size: 1.2rem;
-            cursor: pointer;
-            text-transform: uppercase;
-            user-select: none;
-        }
-
-        .key.large {
-            flex: 1.5;
-            font-size: 0.9rem;
-        }
-
-        .key[data-state="correct"] {
-            background-color: var(--correct-color);
-        }
-
-        .key[data-state="present"] {
-            background-color: var(--present-color);
-        }
-
-        .key[data-state="absent"] {
-            background-color: var(--absent-color);
-            opacity: 0.5;
-        }
-
-        #play-again-btn {
-            display: none;
-            margin-top: 10px;
-            padding: 10px 20px;
-            background-color: var(--correct-color);
-            color: white;
-            border: none;
-            border-radius: 4px;
-            font-size: 1rem;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        #play-again-btn:hover {
-            opacity: 0.9;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="A personal home for videos, useful websites, and things to read later.">
+  <title>TubeSpace — your personal media library</title>
+  <link rel="stylesheet" href="/theme.css">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/app.js" defer></script>
 </head>
-<body>
 
-    <header>
-        <h1>WORDLE</h1>
-    </header>
-
-    <div id="message-container">Loading dictionary...</div>
-
-    <div id="game-board"></div>
-
-    <button id="play-again-btn" onclick="initGame()">PLAY AGAIN</button>
-
-    <div id="keyboard">
-        <div class="keyboard-row">
-            <button class="key" data-key="Q">Q</button>
-            <button class="key" data-key="W">W</button>
-            <button class="key" data-key="E">E</button>
-            <button class="key" data-key="R">R</button>
-            <button class="key" data-key="T">T</button>
-            <button class="key" data-key="Y">Y</button>
-            <button class="key" data-key="U">U</button>
-            <button class="key" data-key="I">I</button>
-            <button class="key" data-key="O">O</button>
-            <button class="key" data-key="P">P</button>
-        </div>
-        <div class="keyboard-row">
-            <button class="key" data-key="A">A</button>
-            <button class="key" data-key="S">S</button>
-            <button class="key" data-key="D">D</button>
-            <button class="key" data-key="F">F</button>
-            <button class="key" data-key="G">G</button>
-            <button class="key" data-key="H">H</button>
-            <button class="key" data-key="J">J</button>
-            <button class="key" data-key="K">K</button>
-            <button class="key" data-key="L">L</button>
-        </div>
-        <div class="keyboard-row">
-            <button class="key large" data-key="ENTER">ENTER</button>
-            <button class="key" data-key="Z">Z</button>
-            <button class="key" data-key="X">X</button>
-            <button class="key" data-key="C">C</button>
-            <button class="key" data-key="V">V</button>
-            <button class="key" data-key="B">B</button>
-            <button class="key" data-key="N">N</button>
-            <button class="key" data-key="M">M</button>
-            <button class="key large" data-key="BACKSPACE">⌫</button>
-        </div>
+<body class="min-h-screen bg-[var(--color-bg)] text-[var(--color-text)] font-[var(--font-body)] antialiased">
+  <header class="sticky top-0 z-30 border-b border-[var(--color-border)] bg-[var(--color-bg)]/95 backdrop-blur-xl">
+    <div class="mx-auto flex h-16 max-w-[1500px] items-center gap-3 px-4 sm:gap-4 sm:px-6">
+      <button id="sidebar-toggle" class="rounded-full p-2 hover:bg-white/10" aria-label="Toggle navigation" aria-expanded="true"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg></button>
+      <a href="/" class="flex shrink-0 items-center gap-2.5" aria-label="TubeSpace home"><span class="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--color-primary)] text-white"><svg viewBox="0 0 24 24" fill="currentColor" class="ml-0.5 h-5 w-5">
+            <path d="M21.6 7.2a2.9 2.9 0 0 0-2-2C17.9 4.7 12 4.7 12 4.7s-5.9 0-7.6.5a2.9 2.9 0 0 0-2 2A30 30 0 0 0 2 12a30 30 0 0 0 .4 4.8 2.9 2.9 0 0 0 2 2c1.7.5 7.6.5 7.6.5s5.9 0 7.6-.5a2.9 2.9 0 0 0 2-2A30 30 0 0 0 22 12a30 30 0 0 0-.4-4.8ZM10 15.2V8.8l5.5 3.2-5.5 3.2Z" />
+          </svg></span><span class="font-[var(--font-heading)] text-xl font-bold tracking-tight">tube<span class="text-[var(--color-primary)]">space</span></span></a>
+      <form id="search-form" class="mx-auto flex w-full max-w-2xl items-center"><label for="video-search" class="sr-only">Search your library</label>
+        <div class="flex h-10 min-w-0 flex-1 items-center rounded-l-full border border-[var(--color-border)] bg-white/[0.04] px-4"><input id="video-search" type="search" placeholder="Search videos, links, tags…  ( / )" autocomplete="off" class="w-full bg-transparent text-sm outline-none placeholder:text-[var(--color-muted)]"></div><button type="submit" class="flex h-10 w-14 shrink-0 items-center justify-center rounded-r-full border border-l-0 border-[var(--color-border)] bg-white/[0.08] hover:bg-white/[0.14]" aria-label="Search"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="10.8" cy="10.8" r="6.8" />
+            <path stroke-linecap="round" d="m16 16 4.5 4.5" />
+          </svg></button>
+      </form>
+      <button id="add-video" class="shrink-0 rounded-full bg-[var(--color-primary)] px-4 py-2 text-sm font-bold text-white hover:brightness-110"><span aria-hidden="true">＋ </span><span id="add-label" class="hidden sm:inline">Add a video</span><span id="add-label-mobile" class="sm:hidden">Add</span></button>
     </div>
-
-    <script>
-        let validWords = new Set();
-        let targetWords = [];
-        let secretWord = "";
-        let currentRow = 0;
-        let currentTile = 0;
-        let isGameOver = false;
-        let guessedWords = new Set();
-
-        // Fetch complete lists of valid English 5-letter words
-        async function loadDictionaries() {
-            try {
-                // Fetch full valid word list (12,000+ words)
-                const validRes = await fetch("https://raw.githubusercontent.com/tabatkins/wordle-list/main/words");
-                const validText = await fetchTextOrFallback(validRes);
-                const validArray = validText.toUpperCase().split("\n").map(w => w.trim()).filter(w => w.length === 5);
-                validWords = new Set(validArray);
-                targetWords = validArray;
-
-                document.getElementById("message-container").innerHTML = "";
-                initGame();
-            } catch (err) {
-                // Fallback in case fetch fails or running fully offline
-                validWords = new Set(["APPLE", "BEACH", "BRAIN", "BREAD", "BRUSH", "CHAIR", "CLOCK", "DANCE", "EARTH", "FLUTE", "HOUSE", "PLANT", "RIVER", "TABLE", "WATER"]);
-                targetWords = Array.from(validWords);
-                document.getElementById("message-container").innerHTML = "";
-                initGame();
-            }
-        }
-
-        async function fetchTextOrFallback(res) {
-            if (!res.ok) throw new Error("Failed to load dictionary online");
-            return await res.text();
-        }
-
-        function initGame() {
-            if (validWords.size === 0) return;
-
-            currentRow = 0;
-            currentTile = 0;
-            isGameOver = false;
-            guessedWords.clear();
-            secretWord = targetWords[Math.floor(Math.random() * targetWords.length)];
-            
-            document.getElementById("message-container").innerHTML = "";
-            document.getElementById("play-again-btn").style.display = "none";
-
-            const board = document.getElementById("game-board");
-            board.innerHTML = "";
-            for (let r = 0; r < 6; r++) {
-                const row = document.createElement("div");
-                row.className = "row";
-                row.id = `row-${r}`;
-                for (let c = 0; c < 5; c++) {
-                    const tile = document.createElement("div");
-                    tile.className = "tile";
-                    tile.id = `row-${r}-tile-${c}`;
-                    row.appendChild(tile);
-                }
-                board.appendChild(row);
-            }
-
-            const keys = document.querySelectorAll(".key");
-            keys.forEach(key => {
-                key.removeAttribute("data-state");
-            });
-        }
-
-        function handleKeyPress(key) {
-            if (isGameOver) return;
-
-            if (key === "ENTER") {
-                submitGuess();
-            } else if (key === "BACKSPACE" || key === "DELETE") {
-                deleteLetter();
-            } else if (/^[A-Z]$/.test(key)) {
-                addLetter(key);
-            }
-        }
-
-        function addLetter(letter) {
-            if (currentTile < 5) {
-                const tile = document.getElementById(`row-${currentRow}-tile-${currentTile}`);
-                tile.textContent = letter;
-                tile.setAttribute("data-state", "active");
-                currentTile++;
-            }
-        }
-
-        function deleteLetter() {
-            if (currentTile > 0) {
-                currentTile--;
-                const tile = document.getElementById(`row-${currentRow}-tile-${currentTile}`);
-                tile.textContent = "";
-                tile.removeAttribute("data-state");
-            }
-        }
-
-        function submitGuess() {
-            if (currentTile < 5) {
-                shakeRow();
-                showMessage("Not enough letters");
-                return;
-            }
-
-            const currentArr = [];
-            for (let i = 0; i < 5; i++) {
-                const tile = document.getElementById(`row-${currentRow}-tile-${i}`);
-                currentArr.push(tile.textContent);
-            }
-            const guess = currentArr.join("");
-
-            if (guessedWords.has(guess)) {
-                shakeRow();
-                showMessage("Already tried that word!");
-                return;
-            }
-
-            if (!validWords.has(guess)) {
-                shakeRow();
-                showMessage("Not in word list");
-                return;
-            }
-
-            guessedWords.add(guess);
-            revealRow(guess);
-        }
-
-        function shakeRow() {
-            const row = document.getElementById(`row-${currentRow}`);
-            row.classList.add("shake");
-            setTimeout(() => {
-                row.classList.remove("shake");
-            }, 500);
-        }
-
-        function revealRow(guess) {
-            const rowTiles = [];
-            for (let i = 0; i < 5; i++) {
-                rowTiles.push(document.getElementById(`row-${currentRow}-tile-${i}`));
-            }
-
-            const guessLetters = guess.split("");
-            const secretLetters = secretWord.split("");
-            const tileStates = Array(5).fill("absent");
-
-            for (let i = 0; i < 5; i++) {
-                if (guessLetters[i] === secretLetters[i]) {
-                    tileStates[i] = "correct";
-                    secretLetters[i] = null;
-                }
-            }
-
-            for (let i = 0; i < 5; i++) {
-                if (tileStates[i] !== "correct") {
-                    const indexInSecret = secretLetters.indexOf(guessLetters[i]);
-                    if (indexInSecret !== -1) {
-                        tileStates[i] = "present";
-                        secretLetters[indexInSecret] = null;
-                    }
-                }
-            }
-
-            rowTiles.forEach((tile, index) => {
-                setTimeout(() => {
-                    tile.classList.add("flip");
-                    tile.setAttribute("data-state", tileStates[index]);
-                    updateKeyboard(guessLetters[index], tileStates[index]);
-                }, index * 250);
-            });
-
-            setTimeout(() => {
-                if (guess === secretWord) {
-                    showMessage("Splendid!");
-                    endGame();
-                } else if (currentRow === 5) {
-                    showMessage(secretWord);
-                    endGame();
-                } else {
-                    currentRow++;
-                    currentTile = 0;
-                }
-            }, 5 * 250);
-        }
-
-        function updateKeyboard(letter, state) {
-            const key = document.querySelector(`.key[data-key="${letter}"]`);
-            if (!key) return;
-
-            const currentState = key.getAttribute("data-state");
-
-            if (currentState === "correct") return;
-            if (currentState === "present" && state === "absent") return;
-
-            key.setAttribute("data-state", state);
-        }
-
-        function showMessage(msg) {
-            const container = document.getElementById("message-container");
-            container.innerHTML = `<div class="message">${msg}</div>`;
-            setTimeout(() => {
-                if (!isGameOver && container.textContent === msg) {
-                    container.innerHTML = "";
-                }
-            }, 2000);
-        }
-
-        function endGame() {
-            isGameOver = true;
-            document.getElementById("play-again-btn").style.display = "block";
-        }
-
-        window.addEventListener("keydown", (e) => {
-            const key = e.key.toUpperCase();
-            handleKeyPress(key);
-        });
-
-        document.getElementById("keyboard").addEventListener("click", (e) => {
-            if (e.target.matches(".key")) {
-                const key = e.target.getAttribute("data-key");
-                handleKeyPress(key);
-            }
-        });
-
-        loadDictionaries();
-    </script>
+  </header>
+  <div class="mx-auto flex max-w-[1500px]">
+    <aside id="sidebar" class="fixed bottom-0 left-0 top-16 z-20 w-60 -translate-x-full overflow-y-auto border-r border-[var(--color-border)] bg-[var(--color-bg)] p-3 transition-transform duration-200 lg:sticky lg:top-16 lg:h-[calc(100vh-4rem)] lg:translate-x-0">
+      <nav aria-label="Main navigation" class="space-y-1">
+        <button id="nav-videos" class="nav-item active flex w-full items-center gap-4 rounded-xl px-3 py-3 text-left text-sm font-semibold"><span>▶</span>Video library</button>
+        <button id="nav-bookmarks" class="nav-item flex w-full items-center gap-4 rounded-xl px-3 py-3 text-left text-sm font-semibold"><span>↗</span>Websites & links</button>
+        <button id="nav-reading" class="nav-item flex w-full items-center gap-4 rounded-xl px-3 py-3 text-left text-sm font-semibold"><span>▤</span>Read later</button>
+        <button id="nav-history" class="nav-item flex w-full items-center gap-4 rounded-xl px-3 py-3 text-left text-sm font-semibold"><span>◷</span>Recently opened</button>
+      </nav>
+      <div class="my-4 border-t border-[var(--color-border)]"></div>
+      <div class="rounded-xl bg-white/[0.04] p-4">
+        <p class="text-sm font-semibold">Your own little corner</p>
+        <p class="mt-1.5 text-xs leading-5 text-[var(--color-muted)]">Keep favorite videos and the good corners of the internet together.</p><button id="sidebar-add" class="mt-3 text-xs font-bold text-[var(--color-primary)] hover:underline">Add something <span aria-hidden="true">→</span></button>
+      </div>
+      <div class="mt-4 grid grid-cols-2 gap-2"><button id="export-button" class="rounded-xl border border-[var(--color-border)] px-3 py-2 text-xs font-semibold hover:bg-white/5">Export backup</button><button id="import-button" class="rounded-xl border border-[var(--color-border)] px-3 py-2 text-xs font-semibold hover:bg-white/5">Import backup</button><input id="import-file" type="file" accept="application/json,.json" class="hidden"></div>
+      <button id="transfer-help" class="mt-2 w-full rounded-xl border border-[var(--color-border)] px-3 py-2.5 text-left text-xs font-semibold hover:bg-white/5">↗ Use on another device</button>
+      <button id="bookmarklet-open" class="mt-3 w-full rounded-xl border border-[var(--color-border)] px-3 py-2.5 text-left text-xs font-semibold hover:bg-white/5">＋ Save pages from your browser</button>
+      <p class="px-3 pt-5 text-[11px] leading-5 text-[var(--color-muted)]">Saved in this browser. Use a backup to move your library to another device.</p>
+    </aside>
+    <main class="min-w-0 flex-1 px-4 pb-14 pt-6 sm:px-6 lg:px-8">
+      <section id="player-section" class="mx-auto mb-8 hidden w-full max-w-5xl" aria-label="Video player">
+        <div class="overflow-hidden rounded-2xl border border-[var(--color-border)] bg-black shadow-2xl">
+          <div id="yt" class="relative aspect-video"></div>
+        </div>
+        <div class="flex flex-wrap items-start justify-between gap-4 py-4">
+          <div class="min-w-0">
+            <h2 id="playing-title" class="text-lg font-bold sm:text-xl">Now playing</h2>
+            <p class="mt-1 text-sm text-[var(--color-muted)]">Playing from your video library</p>
+          </div><a id="open-youtube" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="rounded-full bg-white/[0.08] px-4 py-2 text-sm font-semibold hover:bg-white/[0.14]">Open original video ↗</a>
+        </div>
+      </section>
+      <section id="website-section" class="mx-auto mb-8 hidden w-full max-w-5xl" aria-label="Website preview">
+        <div class="overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-border)] px-4 py-3 sm:px-5">
+            <div class="min-w-0">
+              <h2 id="website-title" class="truncate font-semibold">Website</h2>
+              <p id="website-status" class="text-xs text-[var(--color-muted)]">Preview availability depends on the site.</p>
+            </div>
+            <div class="flex shrink-0 items-center gap-2"><a id="website-open-original" href="https://example.com" target="_blank" rel="noopener noreferrer" class="rounded-full bg-[var(--color-primary)] px-4 py-2 text-sm font-bold text-white hover:brightness-110">Open website ↗</a><button id="close-website" type="button" class="rounded-full p-2 text-[var(--color-muted)] hover:bg-white/10" aria-label="Close website preview">✕</button></div>
+          </div><iframe id="site-embed-frame" class="hidden aspect-video w-full bg-black" title="Embedded site content" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          <div id="website-fallback" class="flex min-h-[300px] flex-col items-center justify-center bg-gradient-to-br from-[var(--color-surface)] via-black/20 to-[var(--color-primary)]/10 px-6 py-12 text-center">
+            <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--color-primary)]/15 text-2xl text-[var(--color-primary)]">↗</div>
+            <p class="mt-5 text-xs font-semibold uppercase tracking-[.18em] text-[var(--color-primary)]">Saved for later</p>
+            <h3 id="website-fallback-title" class="mt-2 font-[var(--font-heading)] text-2xl font-bold">Ready when you are</h3>
+            <p id="website-fallback-copy" class="mt-3 max-w-lg text-sm leading-6 text-[var(--color-muted)]">Many websites block being shown inside another page. Open the link directly for the full experience.</p><a id="website-open-fallback" href="https://example.com" target="_blank" rel="noopener noreferrer" class="mt-6 rounded-full bg-[var(--color-primary)] px-6 py-3 text-sm font-bold text-white hover:brightness-110">Open in a new tab ↗</a>
+          </div>
+        </div>
+      </section>
+      <section class="mx-auto max-w-[1380px]">
+        <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p id="section-kicker" class="text-xs font-semibold uppercase tracking-[.18em] text-[var(--color-primary)]">Your personal library</p>
+            <h1 id="section-title" class="mt-1 font-[var(--font-heading)] text-2xl font-bold tracking-tight sm:text-3xl">Videos added by you</h1>
+            <p id="section-description" class="mt-2 max-w-2xl text-sm leading-6 text-[var(--color-muted)]">Your videos, useful links, and things worth coming back to.</p>
+          </div>
+          <p id="result-note" class="text-sm text-[var(--color-muted)]" aria-live="polite"></p>
+        </div>
+        <section id="video-discovery" class="mb-6 rounded-2xl border border-[var(--color-border)] bg-gradient-to-br from-[var(--color-surface)] to-[var(--color-primary)]/[.07] p-5 sm:p-6">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[.18em] text-[var(--color-primary)]">Find something to watch</p>
+              <h2 class="mt-1 font-[var(--font-heading)] text-xl font-bold">Search videos</h2>
+              <p class="mt-1 text-sm text-[var(--color-muted)]">Search popular video sites, then save a result straight from its page with your TubeSpace bookmarklet.</p>
+            </div>
+            <button id="discovery-bookmarklet" type="button" class="rounded-full border border-[var(--color-border)] bg-white/[.04] px-4 py-2 text-xs font-semibold hover:bg-white/[.09]">Set up one-click save ↗</button>
+          </div>
+          <form id="video-discovery-form" class="mt-4 flex flex-col gap-2 sm:flex-row">
+            <label class="sr-only" for="discovery-query">Search for videos</label>
+            <input id="discovery-query" type="search" required maxlength="160" placeholder="Try “lofi beats” or “travel documentary”…" class="tool-input min-h-11 w-full flex-1">
+            <label class="sr-only" for="discovery-provider">Choose a video site</label>
+            <select id="discovery-provider" class="tool-select min-h-11"><option value="youtube">YouTube</option><option value="vimeo">Vimeo</option><option value="dailymotion">Dailymotion</option><option value="twitch">Twitch</option><option value="archive">Internet Archive</option></select>
+            <button type="submit" class="rounded-xl bg-[var(--color-primary)] px-5 py-2.5 text-sm font-bold text-white hover:brightness-110">Search videos ↗</button>
+          </form>
+          <p class="mt-3 text-xs leading-5 text-[var(--color-muted)]">Search opens the provider’s results in a new tab. Add “Save to TubeSpace” to your bookmarks bar once, then click it on any supported video page to add and play it here—no copying links.</p>
+        </section>
+        <div id="dashboard" class="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div class="stat-card"><span>Videos</span><strong id="stat-videos">0</strong></div>
+          <div class="stat-card"><span>Websites</span><strong id="stat-bookmarks">0</strong></div>
+          <div class="stat-card"><span>Favorites</span><strong id="stat-favorites">0</strong></div>
+          <div class="stat-card"><span>Read later</span><strong id="stat-reading">0</strong></div>
+        </div>
+        <div id="collection-tools" class="mb-6 flex flex-wrap items-center gap-2"><label class="sr-only" for="collection-filter">Filter collection</label><select id="collection-filter" class="tool-select">
+            <option value="">All collections</option>
+          </select><label class="sr-only" for="tag-filter">Filter by tag</label><select id="tag-filter" class="tool-select">
+            <option value="">All tags</option>
+          </select><button id="favorites-filter" class="tool-button" aria-pressed="false">☆ Favorites</button><select id="sort-select" class="tool-select" aria-label="Sort saved items">
+            <option value="newest">Recently added</option>
+            <option value="oldest">Oldest first</option>
+            <option value="title">Title A–Z</option>
+          </select><button id="reader-button" class="tool-button">Reader notes</button><button id="help-button" class="tool-button" aria-label="Keyboard shortcuts">Shortcuts ⌘</button></div>
+        <div id="history-panel" class="mb-6 hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5">
+          <div class="flex items-center justify-between">
+            <h2 class="font-semibold">Recently opened</h2><button id="clear-history" class="text-xs font-semibold text-[var(--color-muted)] hover:text-white">Clear history</button>
+          </div>
+          <div id="history-list" class="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3"></div>
+        </div>
+        <div id="video-grid" class="grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4"></div>
+        <div id="bookmark-grid" class="hidden grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4"></div>
+        <div id="empty-state" class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] px-6 py-14 text-center">
+          <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--color-primary)]/15 text-2xl text-[var(--color-primary)]">＋</div>
+          <h2 id="empty-title" class="mt-5 font-[var(--font-heading)] text-xl font-bold">Your library starts here</h2>
+          <p id="empty-copy" class="mx-auto mt-2 max-w-md text-sm leading-6 text-[var(--color-muted)]">Save a video or website and it will be ready here whenever you need it.</p><button id="empty-add" class="mt-6 rounded-full bg-[var(--color-primary)] px-5 py-3 text-sm font-bold text-white hover:brightness-110">Add your first video</button>
+        </div>
+        <section id="site-catalog" class="mt-12">
+          <div class="mb-5 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[.18em] text-[var(--color-primary)]">The embed-friendly guide</p>
+              <h2 class="mt-1 font-[var(--font-heading)] text-2xl font-bold">Great places to bring in</h2>
+              <p class="mt-2 max-w-2xl text-sm leading-6 text-[var(--color-muted)]">Lots of services provide official players or embed codes. Availability depends on the exact link, account settings, and provider rules.</p>
+            </div><label class="sr-only" for="catalog-search">Search supported sites</label><input id="catalog-search" class="tool-input" type="search" placeholder="Find a site…">
+          </div>
+          <div id="catalog-grid" class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3"></div>
+          <p class="mt-4 text-xs leading-5 text-[var(--color-muted)]">“Direct preview” means TubeSpace can form a provider player from a compatible URL. “Official embed” means copy the embed/share link from that service first. No tool can override a site that disables embedding.</p>
+        </section>
+      </section>
+      <div id="toast" class="pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-full bg-white px-5 py-3 text-sm font-semibold text-black opacity-0 shadow-xl transition-all" role="status" aria-live="polite"></div>
+    </main>
+  </div>
+  <dialog id="link-dialog" class="app-dialog">
+    <form id="link-form" class="p-6">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <h2 class="font-[var(--font-heading)] text-xl font-bold">Add a video</h2>
+          <p class="mt-1 text-sm text-[var(--color-muted)]">Add a supported video link. TubeSpace saves the link, not an uploaded video file.</p>
+        </div><button type="button" id="close-dialog" class="rounded-full p-2 text-[var(--color-muted)] hover:bg-white/10" aria-label="Close">✕</button>
+      </div><label for="youtube-url" class="sr-only">Video link</label><input id="youtube-url" type="text" placeholder="Paste a video link…" class="dialog-input mt-5">
+      <p id="form-message" class="mt-2 min-h-5 text-xs text-[var(--color-muted)]" aria-live="polite">YouTube, Vimeo, Twitch clips, Dailymotion, Internet Archive, and MP4/WebM.</p><button type="submit" class="dialog-submit">Add to library</button>
+    </form>
+  </dialog>
+  <dialog id="bookmark-dialog" class="app-dialog">
+    <form id="bookmark-form" class="p-6">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <h2 class="font-[var(--font-heading)] text-xl font-bold">Save a website</h2>
+          <p class="mt-1 text-sm text-[var(--color-muted)]">A good link is worth keeping.</p>
+        </div><button type="button" id="close-bookmark-dialog" class="rounded-full p-2 text-[var(--color-muted)] hover:bg-white/10" aria-label="Close">✕</button>
+      </div><label for="bookmark-url" class="mt-5 block text-sm font-semibold">Website address</label><input id="bookmark-url" type="url" required placeholder="https://example.com" class="dialog-input mt-2"><label for="bookmark-title" class="mt-4 block text-sm font-semibold">Name <span class="font-normal text-[var(--color-muted)]">(optional)</span></label><input id="bookmark-title" type="text" maxlength="120" placeholder="Give this link a name" class="dialog-input mt-2"><label for="bookmark-note" class="mt-4 block text-sm font-semibold">Note <span class="font-normal text-[var(--color-muted)]">(optional)</span></label><textarea id="bookmark-note" rows="2" maxlength="500" placeholder="Why do you want to keep this?" class="dialog-input mt-2 resize-none py-3"></textarea>
+      <div class="mt-4 grid gap-3 sm:grid-cols-2">
+        <div><label for="bookmark-collection" class="block text-sm font-semibold">Collection</label><input id="bookmark-collection" type="text" maxlength="40" placeholder="e.g. Design, Recipes" class="dialog-input mt-2"></div>
+        <div><label for="bookmark-tags" class="block text-sm font-semibold">Tags <span class="font-normal text-[var(--color-muted)]">(comma separated)</span></label><input id="bookmark-tags" type="text" maxlength="160" placeholder="inspiration, read later" class="dialog-input mt-2"></div>
+      </div><label class="mt-4 flex items-center gap-2 text-sm"><input id="bookmark-read-later" type="checkbox" class="accent-[var(--color-primary)]"> Add to my Read later list</label>
+      <p id="bookmark-message" class="mt-3 min-h-5 text-xs text-[var(--color-muted)]" aria-live="polite">A direct preview is available for some providers; other links open in a new tab.</p><button type="submit" class="dialog-submit">Save website</button>
+    </form>
+  </dialog>
+  <dialog id="bookmarklet-dialog" class="app-dialog">
+    <div class="p-6">
+      <div class="flex justify-between gap-4">
+        <div>
+          <h2 class="font-[var(--font-heading)] text-xl font-bold">Save from any page</h2>
+          <p class="mt-2 text-sm leading-6 text-[var(--color-muted)]">Drag this button to your bookmarks bar. When you are on a page you want to keep, click it to send the page details to TubeSpace.</p>
+        </div><button class="dialog-close" data-close="bookmarklet-dialog" aria-label="Close">✕</button>
+      </div><a id="bookmarklet-link" href="#" class="mt-5 inline-flex rounded-full bg-[var(--color-primary)] px-5 py-3 text-sm font-bold text-white">＋ Save to TubeSpace</a>
+      <p class="mt-4 text-xs leading-5 text-[var(--color-muted)]">Bookmarklets may be disabled by some browsers or device policies. Your library stays in this browser.</p>
+    </div>
+  </dialog>
+  <dialog id="reader-dialog" class="app-dialog">
+    <div class="p-6">
+      <div class="flex justify-between gap-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-[var(--color-primary)]">Your reading desk</p>
+          <h2 class="mt-2 font-[var(--font-heading)] text-xl font-bold">Reader notes</h2>
+          <p class="mt-2 text-sm leading-6 text-[var(--color-muted)]">This static app cannot fetch and reformat most websites because browsers restrict cross-site reading. Use saved notes to remember why you kept an article, then open the original page in your browser’s reader mode if available.</p>
+        </div><button class="dialog-close" data-close="reader-dialog" aria-label="Close">✕</button>
+      </div>
+      <div id="reader-list" class="mt-5 max-h-[45vh] space-y-3 overflow-y-auto"></div>
+    </div>
+  </dialog>
+  <dialog id="transfer-dialog" class="app-dialog">
+    <div class="p-6">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-[var(--color-primary)]">Take your library with you</p>
+          <h2 class="mt-2 font-[var(--font-heading)] text-xl font-bold">Use TubeSpace on another device</h2>
+          <p class="mt-3 text-sm leading-6 text-[var(--color-muted)]">This site has no shared online account or server, so saved items stay in this browser and do not sync automatically. You can move them with a backup:</p>
+          <ol class="mt-4 list-decimal space-y-2 pl-5 text-sm leading-6">
+            <li>Export your backup on this device.</li>
+            <li>Move the downloaded JSON file using your own cloud drive, email, or a USB drive.</li>
+            <li>Open TubeSpace on the other device and import that file.</li>
+          </ol>
+          <p class="mt-4 rounded-xl bg-white/[.05] p-3 text-xs leading-5 text-[var(--color-muted)]">TubeSpace stores video links and playback details, not the actual video files. For a video to play on another device, its source must be available there and support playback or embedding.</p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <button id="transfer-export" class="rounded-full bg-[var(--color-primary)] px-4 py-2.5 text-sm font-bold text-white hover:brightness-110">Export backup</button>
+            <button id="transfer-import" class="rounded-full border border-[var(--color-border)] px-4 py-2.5 text-sm font-semibold hover:bg-white/5">Import backup</button>
+          </div>
+        </div><button class="dialog-close" data-close="transfer-dialog" aria-label="Close">✕</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="help-dialog" class="app-dialog">
+    <div class="p-6">
+      <div class="flex justify-between gap-4">
+        <div>
+          <h2 class="font-[var(--font-heading)] text-xl font-bold">A few handy shortcuts</h2>
+          <div class="mt-4 space-y-3 text-sm">
+            <p><kbd>/</kbd> Focus search</p>
+            <p><kbd>A</kbd> Add a video or website</p>
+            <p><kbd>?</kbd> Show shortcuts</p>
+            <p><kbd>Esc</kbd> Close a dialog or preview</p>
+          </div>
+          <p class="mt-5 text-xs leading-5 text-[var(--color-muted)]">Use Export backup to download your library as a JSON file. Import merges its entries with your current library.</p>
+        </div><button class="dialog-close" data-close="help-dialog" aria-label="Close">✕</button>
+      </div>
+    </div>
+  </dialog>
 </body>
+
 </html>
